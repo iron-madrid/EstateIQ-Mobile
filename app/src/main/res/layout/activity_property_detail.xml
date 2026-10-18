@@ -1,0 +1,1187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ivory">
+
+    <!-- Top AppBar with Back Button and Heart Button -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/ivory"
+        app:elevation="0dp">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:navigationIcon="@drawable/ic_arrow_back"
+            app:navigationIconTint="@color/charcoal"
+            app:title="@string/property_detail_title"
+            app:titleTextAppearance="@style/TextAppearance.EstateIQ.Headline"
+            app:titleTextColor="@color/charcoal">
+
+            <ImageButton
+                android:id="@+id/btnDetailFavorite"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="end"
+                android:layout_marginEnd="12dp"
+                android:background="@drawable/circle_ivory_80"
+                android:contentDescription="@string/favorite"
+                android:padding="12dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_heart_outline"
+                app:tint="@color/stone" />
+
+        </com.google.android.material.appbar.MaterialToolbar>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <!-- Main Scrollable Content -->
+        <ScrollView
+            android:id="@+id/scrollViewContent"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:fillViewport="true"
+            android:paddingBottom="36dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="36dp">
+
+                <!-- Swipeable Image Gallery -->
+                <FrameLayout
+                    android:id="@+id/layoutGalleryContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="240dp">
+
+                    <androidx.viewpager2.widget.ViewPager2
+                        android:id="@+id/imagePager"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent" />
+
+                    <!-- Bottom gradient scrim -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="80dp"
+                        android:layout_gravity="bottom"
+                        android:background="@drawable/scrim_bottom" />
+
+                    <!-- Indicator Dots -->
+                    <com.google.android.material.tabs.TabLayout
+                        android:id="@+id/imageDots"
+                        android:layout_width="wrap_content"
+                        android:layout_height="24dp"
+                        android:layout_gravity="bottom|center_horizontal"
+                        android:layout_marginBottom="12dp"
+                        android:background="@color/transparent"
+                        app:tabBackground="@drawable/dot_selector"
+                        app:tabGravity="center"
+                        app:tabIndicatorHeight="0dp"
+                        app:tabMaxWidth="18dp"
+                        app:tabRippleColor="@null" />
+
+                    <!-- Image Counter Badge (1 / 4) -->
+                    <TextView
+                        android:id="@+id/imageCounter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom|end"
+                        android:layout_marginEnd="16dp"
+                        android:layout_marginBottom="12dp"
+                        android:background="@drawable/badge_charcoal"
+                        android:fontFamily="sans-serif"
+                        android:paddingStart="8dp"
+                        android:paddingTop="4dp"
+                        android:paddingEnd="8dp"
+                        android:paddingBottom="4dp"
+                        android:textColor="@color/ivory"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        tools:text="1 / 4" />
+
+                </FrameLayout>
+
+                <!-- Content Container with Margins -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="20dp"
+                    android:paddingTop="18dp"
+                    android:paddingEnd="20dp">
+
+                    <!-- Header Section: Price & Verification Badge -->
+                    <LinearLayout
+                        android:id="@+id/sectionHeader"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <!-- Price Label -->
+                        <TextView
+                            android:id="@+id/tvDetailPrice"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="serif"
+                            android:textColor="@color/olive"
+                            android:textSize="32sp"
+                            android:textStyle="bold"
+                            tools:text="₹82L" />
+
+                        <!-- Verified Badge Chip -->
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chipDetailVerified"
+                            android:layout_width="wrap_content"
+                            android:layout_height="32dp"
+                            android:clickable="false"
+                            android:focusable="false"
+                            android:text="@string/verified_listing"
+                            android:textColor="@color/verified_green"
+                            android:textSize="12sp"
+                            app:chipBackgroundColor="@color/verified_badge_bg"
+                            app:chipCornerRadius="8dp"
+                            app:chipIcon="@drawable/ic_verified"
+                            app:chipIconSize="14dp"
+                            app:chipIconTint="@color/verified_green"
+                            app:chipStrokeColor="@color/transparent"
+                            app:chipStrokeWidth="0dp" />
+                    </LinearLayout>
+
+                    <!-- Property Title / Name -->
+                    <TextView
+                        android:id="@+id/tvDetailName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:fontFamily="serif"
+                        android:textColor="@color/charcoal"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        tools:text="The Willow Residence" />
+
+                    <!-- Location -->
+                    <TextView
+                        android:id="@+id/tvDetailLocation"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textColor="@color/stone"
+                        android:textSize="14sp"
+                        tools:text="Sector 70, Mohali, Chandigarh Tricity, Punjab" />
+
+                    <!-- Coordinates info -->
+                    <TextView
+                        android:id="@+id/tvDetailCoordinates"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:textColor="@color/stone"
+                        android:textSize="11sp"
+                        tools:text="Lat: 30.7046, Lng: 76.7179" />
+
+                    <!-- Key Specs Grid Card -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardSpecs"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        app:cardBackgroundColor="@color/cream"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="0dp"
+                        app:strokeColor="@color/cream"
+                        app:strokeWidth="1dp">
+
+                        <GridLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:columnCount="2"
+                            android:padding="16dp"
+                            android:rowCount="2">
+
+                            <!-- BHK -->
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_columnWeight="1"
+                                android:layout_marginBottom="16dp"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:layout_width="22dp"
+                                    android:layout_height="22dp"
+                                    android:contentDescription="@string/bhk_label"
+                                    android:src="@drawable/ic_bed"
+                                    app:tint="@color/olive" />
+
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="10dp"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:id="@+id/tvSpecBhk"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textColor="@color/charcoal"
+                                        android:textSize="14sp"
+                                        android:textStyle="bold"
+                                        tools:text="3 BHK" />
+
+                                    <TextView
+                                        android:id="@+id/tvSpecBhkLabel"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/bhk_label"
+                                        android:textColor="@color/stone"
+                                        android:textSize="11sp" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <!-- Baths -->
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_columnWeight="1"
+                                android:layout_marginBottom="16dp"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:layout_width="22dp"
+                                    android:layout_height="22dp"
+                                    android:contentDescription="@string/baths_label"
+                                    android:src="@drawable/ic_bath"
+                                    app:tint="@color/olive" />
+
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="10dp"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:id="@+id/tvSpecBaths"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textColor="@color/charcoal"
+                                        android:textSize="14sp"
+                                        android:textStyle="bold"
+                                        tools:text="3 Baths" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/baths_label"
+                                        android:textColor="@color/stone"
+                                        android:textSize="11sp" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <!-- Sqft -->
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_columnWeight="1"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:layout_width="22dp"
+                                    android:layout_height="22dp"
+                                    android:contentDescription="@string/sqft_label"
+                                    android:src="@drawable/ic_sqft"
+                                    app:tint="@color/olive" />
+
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="10dp"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:id="@+id/tvSpecSqft"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textColor="@color/charcoal"
+                                        android:textSize="14sp"
+                                        android:textStyle="bold"
+                                        tools:text="1850 sqft" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/sqft_label"
+                                        android:textColor="@color/stone"
+                                        android:textSize="11sp" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <!-- Parking -->
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_columnWeight="1"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:layout_width="22dp"
+                                    android:layout_height="22dp"
+                                    android:contentDescription="@string/parking_label"
+                                    android:src="@drawable/ic_parking"
+                                    app:tint="@color/olive" />
+
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="10dp"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:id="@+id/tvSpecParking"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textColor="@color/charcoal"
+                                        android:textSize="14sp"
+                                        android:textStyle="bold"
+                                        tools:text="2 Parking" />
+
+                                    <TextView
+                                        android:id="@+id/tvSpecParkingLabel"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/parking_label"
+                                        android:textColor="@color/stone"
+                                        android:textSize="11sp" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                        </GridLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- PG & Co-Living Inclusions Card (Shown dynamically for PG listings) -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardPgInclusions"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:visibility="gone"
+                        app:cardBackgroundColor="@color/olive_8"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="0dp"
+                        app:strokeColor="@color/olive_20"
+                        app:strokeWidth="1dp"
+                        tools:visibility="visible">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+
+                            <TextView
+                                style="@style/TextAppearance.EstateIQ.Label"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="PG &amp; CO-LIVING INCLUSIONS"
+                                android:textColor="@color/olive" />
+
+                            <TextView
+                                android:id="@+id/tvPgInclusionsSummary"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:fontFamily="sans-serif"
+                                android:lineSpacingExtra="3dp"
+                                android:text="✓ High-Speed WiFi &amp; Power Backup\n✓ Daily Professional Housekeeping\n✓ Nutritious Meals Included (Breakfast &amp; Dinner)\n✓ Zero Brokerage Direct Host Agreement\n✓ Fully Furnished Room with Attached Washroom"
+                                android:textColor="@color/charcoal"
+                                android:textSize="13sp" />
+
+                        </LinearLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- ============================================== -->
+                    <!-- FEATURE 1: AI INSIGHTS SECTION                  -->
+                    <!-- ============================================== -->
+                    <LinearLayout
+                        android:id="@+id/sectionAiInsights"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="28dp"
+                        android:orientation="vertical">
+
+                        <!-- Section Header Label -->
+                        <TextView
+                            style="@style/TextAppearance.EstateIQ.Label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/ai_insights_label"
+                            android:textColor="@color/stone" />
+
+                        <!-- Card 1: AI Match Score -->
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/cardAiMatch"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            app:cardBackgroundColor="@color/cream"
+                            app:cardCornerRadius="12dp"
+                            app:cardElevation="0dp"
+                            app:strokeColor="@color/cream"
+                            app:strokeWidth="1dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:padding="18dp">
+
+                                <!-- Top Score Row -->
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        android:id="@+id/tvAiMatchScore"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:fontFamily="serif"
+                                        android:textColor="@color/olive"
+                                        android:textSize="52sp"
+                                        android:textStyle="bold"
+                                        tools:text="92%" />
+
+                                    <LinearLayout
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="14dp"
+                                        android:orientation="vertical">
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="serif"
+                                            android:text="@string/lifestyle_match"
+                                            android:textColor="@color/charcoal"
+                                            android:textSize="17sp"
+                                            android:textStyle="bold" />
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginTop="2dp"
+                                            android:text="@string/calc_from_lifestyle"
+                                            android:textColor="@color/stone"
+                                            android:textSize="11sp" />
+                                    </LinearLayout>
+                                </LinearLayout>
+
+                                <!-- Reasons List Container -->
+                                <LinearLayout
+                                    android:id="@+id/layoutAiReasons"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="16dp"
+                                    android:orientation="vertical" />
+
+                                <!-- Breakdown Chips (6 Pills Wrap) -->
+                                <TextView
+                                    style="@style/TextAppearance.EstateIQ.Label"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="18dp"
+                                    android:layout_marginBottom="8dp"
+                                    android:text="@string/attribute_breakdown"
+                                    android:textColor="@color/stone_dark" />
+
+                                <com.google.android.material.chip.ChipGroup
+                                    android:id="@+id/chipGroupBreakdown"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    app:chipSpacingHorizontal="6dp"
+                                    app:chipSpacingVertical="4dp" />
+
+                            </LinearLayout>
+
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <!-- Card 2: Fair Price -->
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/cardFairPrice"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="14dp"
+                            app:cardBackgroundColor="@color/cream"
+                            app:cardCornerRadius="12dp"
+                            app:cardElevation="0dp"
+                            app:strokeColor="@color/cream"
+                            app:strokeWidth="1dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:padding="18dp">
+
+                                <TextView
+                                    style="@style/TextAppearance.EstateIQ.Label"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/fair_price_label"
+                                    android:textColor="@color/stone" />
+
+                                <!-- Big Verdict Text -->
+                                <TextView
+                                    android:id="@+id/tvFairPriceVerdict"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    android:fontFamily="serif"
+                                    android:textColor="@color/charcoal"
+                                    android:textSize="22sp"
+                                    android:textStyle="bold"
+                                    tools:text="Fair Value" />
+
+                                <!-- Estimated Range Text -->
+                                <TextView
+                                    android:id="@+id/tvFairPriceRange"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:textColor="@color/stone"
+                                    android:textSize="13sp"
+                                    tools:text="₹77L – ₹80L estimated" />
+
+                                <!-- Custom Fair Price Bar View -->
+                                <com.estateiq.mobile.ui.detail.FairPriceBarView
+                                    android:id="@+id/fairPriceBarView"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="32dp"
+                                    android:layout_marginTop="12dp" />
+
+                                <!-- Market Low / High Labels -->
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        android:id="@+id/tvMarketLowLabel"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:text="@string/market_low"
+                                        android:textColor="@color/stone"
+                                        android:textSize="11sp" />
+
+                                    <TextView
+                                        android:id="@+id/tvMarketHighLabel"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:gravity="end"
+                                        android:text="@string/market_high"
+                                        android:textColor="@color/stone"
+                                        android:textSize="11sp" />
+                                </LinearLayout>
+
+                            </LinearLayout>
+
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <!-- Card 3: Livability -->
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/cardLivability"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="14dp"
+                            app:cardBackgroundColor="@color/cream"
+                            app:cardCornerRadius="12dp"
+                            app:cardElevation="0dp"
+                            app:strokeColor="@color/cream"
+                            app:strokeWidth="1dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:padding="18dp">
+
+                                <TextView
+                                    style="@style/TextAppearance.EstateIQ.Label"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/livability_label"
+                                    android:textColor="@color/stone" />
+
+                                <!-- Overall Score Header -->
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="6dp"
+                                    android:baselineAligned="true"
+                                    android:gravity="bottom"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        android:id="@+id/tvLivabilityOverall"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:fontFamily="serif"
+                                        android:textColor="@color/charcoal"
+                                        android:textSize="40sp"
+                                        android:textStyle="bold"
+                                        tools:text="8.6" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="4dp"
+                                        android:fontFamily="sans-serif"
+                                        android:text="@string/score_out_of_10"
+                                        android:textColor="@color/stone"
+                                        android:textSize="14sp" />
+                                </LinearLayout>
+
+                                <!-- 5 Livability Metric Bars -->
+                                <LinearLayout
+                                    android:id="@+id/layoutLivabilityBars"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="12dp"
+                                    android:orientation="vertical">
+
+                                    <com.estateiq.mobile.ui.detail.ScoreBarView
+                                        android:id="@+id/barSchools"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content" />
+
+                                    <com.estateiq.mobile.ui.detail.ScoreBarView
+                                        android:id="@+id/barHealthcare"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content" />
+
+                                    <com.estateiq.mobile.ui.detail.ScoreBarView
+                                        android:id="@+id/barConnectivity"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content" />
+
+                                    <com.estateiq.mobile.ui.detail.ScoreBarView
+                                        android:id="@+id/barShopping"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content" />
+
+                                    <com.estateiq.mobile.ui.detail.ScoreBarView
+                                        android:id="@+id/barSafety"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content" />
+
+                                </LinearLayout>
+
+                            </LinearLayout>
+
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <!-- Ask AI Link -->
+                        <TextView
+                            android:id="@+id/askAiLink"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="14dp"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:fontFamily="sans-serif"
+                            android:paddingTop="6dp"
+                            android:paddingBottom="6dp"
+                            android:text="@string/ask_ai_about_property"
+                            android:textColor="@color/olive"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
+
+                    <!-- ============================================== -->
+                    <!-- FEATURE 2: RERA VERIFICATION PANEL              -->
+                    <!-- ============================================== -->
+                    <LinearLayout
+                        android:id="@+id/sectionRera"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="28dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/TextAppearance.EstateIQ.Label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/rera_label"
+                            android:textColor="@color/stone" />
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/cardRera"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            app:cardCornerRadius="12dp"
+                            app:cardElevation="0dp"
+                            app:strokeWidth="1dp"
+                            tools:cardBackgroundColor="@color/olive_8"
+                            tools:strokeColor="@color/olive_20">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:padding="18dp">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+
+                                    <ImageView
+                                        android:id="@+id/ivReraIcon"
+                                        android:layout_width="28dp"
+                                        android:layout_height="28dp"
+                                        android:contentDescription="@string/rera_label"
+                                        android:src="@drawable/ic_shield_check"
+                                        app:tint="@color/olive" />
+
+                                    <LinearLayout
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="14dp"
+                                        android:layout_weight="1"
+                                        android:orientation="vertical">
+
+                                        <TextView
+                                            android:id="@+id/tvReraTitle"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:fontFamily="serif"
+                                            android:textColor="@color/olive"
+                                            android:textSize="18sp"
+                                            android:textStyle="bold"
+                                            tools:text="@string/rera_verified_title" />
+
+                                        <TextView
+                                            android:id="@+id/tvReraSub"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginTop="2dp"
+                                            android:textColor="@color/stone"
+                                            android:textSize="12sp"
+                                            tools:text="Verified on 15 Jan 2026" />
+                                    </LinearLayout>
+                                </LinearLayout>
+
+                                <!-- RERA ID in monospace style -->
+                                <TextView
+                                    android:id="@+id/tvReraId"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="12dp"
+                                    android:fontFamily="monospace"
+                                    android:textColor="@color/charcoal"
+                                    android:textSize="13sp"
+                                    android:textStyle="bold"
+                                    tools:text="PBRERA-SAS80-PR0394" />
+
+                                <!-- Open Portal Button -->
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnOpenReraPortal"
+                                    style="@style/EstateIQ.Button.Outlined"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="48dp"
+                                    android:layout_marginTop="14dp"
+                                    android:text="@string/rera_open_portal"
+                                    android:textSize="12sp" />
+
+                            </LinearLayout>
+
+                        </com.google.android.material.card.MaterialCardView>
+
+                    </LinearLayout>
+
+                    <!-- ============================================== -->
+                    <!-- ABOUT PROPERTY SECTION                          -->
+                    <!-- ============================================== -->
+                    <LinearLayout
+                        android:id="@+id/sectionAbout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="28dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvAboutHeader"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="serif"
+                            android:text="@string/about_property"
+                            android:textColor="@color/charcoal"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvDetailDescription"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:lineSpacingExtra="4dp"
+                            android:textColor="@color/charcoal_light"
+                            android:textSize="14sp"
+                            tools:text="The Willow Residence is a refined 3-bedroom apartment in Sector 70, Mohali. Floor-to-ceiling windows draw in northern light, balancing generous living areas with a quiet residential atmosphere." />
+                    </LinearLayout>
+
+                    <!-- ============================================== -->
+                    <!-- LOCATION & NEARBY ESSENTIALS (NEARBY EXPLORER)  -->
+                    <!-- ============================================== -->
+                    <LinearLayout
+                        android:id="@+id/locationSection"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="28dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/TextAppearance.EstateIQ.Label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="LOCATION INTELLIGENCE"
+                            android:textColor="@color/olive" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="serif"
+                            android:text="Neighborhood &amp; Nearby Essentials"
+                            android:textColor="@color/charcoal"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/textAddress"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:fontFamily="sans-serif"
+                            android:textColor="@color/stone"
+                            android:textSize="13sp"
+                            tools:text="Sector 70, Mohali, Chandigarh Tricity" />
+
+                        <!-- POI Category Filter Chips -->
+                        <HorizontalScrollView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:scrollbars="none">
+
+                            <com.google.android.material.chip.ChipGroup
+                                android:id="@+id/chipGroupPoiCategories"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                app:selectionRequired="true"
+                                app:singleLine="true"
+                                app:singleSelection="true">
+
+                                <com.google.android.material.chip.Chip
+                                    android:id="@+id/chipPoiAll"
+                                    style="@style/Widget.Material3.Chip.Filter"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:checked="true"
+                                    android:text="All Essentials"
+                                    android:textColor="@color/charcoal"
+                                    app:chipBackgroundColor="@color/chip_background_selector" />
+
+                                <com.google.android.material.chip.Chip
+                                    android:id="@+id/chipPoiTransit"
+                                    style="@style/Widget.Material3.Chip.Filter"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Transit &amp; Metro"
+                                    android:textColor="@color/charcoal"
+                                    app:chipBackgroundColor="@color/chip_background_selector" />
+
+                                <com.google.android.material.chip.Chip
+                                    android:id="@+id/chipPoiSchools"
+                                    style="@style/Widget.Material3.Chip.Filter"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Schools"
+                                    android:textColor="@color/charcoal"
+                                    app:chipBackgroundColor="@color/chip_background_selector" />
+
+                                <com.google.android.material.chip.Chip
+                                    android:id="@+id/chipPoiHospitals"
+                                    style="@style/Widget.Material3.Chip.Filter"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Healthcare"
+                                    android:textColor="@color/charcoal"
+                                    app:chipBackgroundColor="@color/chip_background_selector" />
+
+                                <com.google.android.material.chip.Chip
+                                    android:id="@+id/chipPoiShopping"
+                                    style="@style/Widget.Material3.Chip.Filter"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Shopping"
+                                    android:textColor="@color/charcoal"
+                                    app:chipBackgroundColor="@color/chip_background_selector" />
+
+                                <com.google.android.material.chip.Chip
+                                    android:id="@+id/chipPoiDining"
+                                    style="@style/Widget.Material3.Chip.Filter"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Dining"
+                                    android:textColor="@color/charcoal"
+                                    app:chipBackgroundColor="@color/chip_background_selector" />
+                            </com.google.android.material.chip.ChipGroup>
+                        </HorizontalScrollView>
+
+                        <!-- Google Map Container -->
+                        <com.google.android.material.card.MaterialCardView
+                            style="@style/EstateIQ.Card"
+                            android:layout_width="match_parent"
+                            android:layout_height="250dp"
+                            android:layout_marginTop="10dp"
+                            app:cardCornerRadius="12dp"
+                            app:cardElevation="2dp"
+                            app:strokeColor="@color/cream"
+                            app:strokeWidth="1dp">
+
+                            <androidx.fragment.app.FragmentContainerView
+                                android:id="@+id/mapFragment"
+                                android:name="com.google.android.gms.maps.SupportMapFragment"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent" />
+
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <!-- Horizontal List of Nearby Places Cards -->
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/rvNearbyPlaces"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:orientation="horizontal"
+                            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                            tools:listitem="@layout/item_nearby_place" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnOpenInMaps"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="48dp"
+                            android:layout_marginTop="12dp"
+                            android:text="@string/open_in_google_maps"
+                            android:textColor="@color/olive"
+                            android:textSize="13sp"
+                            app:cornerRadius="8dp"
+                            app:icon="@drawable/ic_nav_search"
+                            app:iconGravity="textStart"
+                            app:iconSize="16dp"
+                            app:iconTint="@color/olive"
+                            app:strokeColor="@color/olive"
+                            app:strokeWidth="1dp" />
+
+                    </LinearLayout>
+
+                    <!-- ============================================== -->
+                    <!-- FINANCIAL PLANNING & EMI CALCULATOR             -->
+                    <!-- ============================================== -->
+                    <include
+                        android:id="@+id/layoutEmiCalculator"
+                        layout="@layout/component_emi_calculator" />
+
+                    <!-- ============================================== -->
+                    <!-- ALL-INCLUSIVE ON-ROAD PRICE BREAKDOWN           -->
+                    <!-- ============================================== -->
+                    <include
+                        android:id="@+id/layoutPriceBreakdown"
+                        layout="@layout/component_price_breakdown" />
+
+                    <!-- ============================================== -->
+                    <!-- INVESTMENT & ROI AUDIT CARD                    -->
+                    <!-- ============================================== -->
+                    <include
+                        android:id="@+id/layoutInvestmentAudit"
+                        layout="@layout/component_investment_audit" />
+
+                    <!-- ============================================== -->
+                    <!-- FEATURE 3: CONTACT OWNER BUTTONS               -->
+                    <!-- ============================================== -->
+                    <LinearLayout
+                        android:id="@+id/layoutContactOwner"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="28dp"
+                        android:orientation="vertical">
+
+                        <!-- Side by side Call + WhatsApp buttons -->
+                        <LinearLayout
+                            android:id="@+id/layoutCallWhatsappRow"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <!-- Call Button (Outlined, charcoal border, charcoal text) -->
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnCallOwner"
+                                style="@style/Widget.Material3.Button.OutlinedButton"
+                                android:layout_width="0dp"
+                                android:layout_height="48dp"
+                                android:layout_marginEnd="6dp"
+                                android:layout_weight="1"
+                                android:text="@string/btn_call"
+                                android:textColor="@color/charcoal"
+                                android:textSize="13sp"
+                                app:cornerRadius="8dp"
+                                app:icon="@drawable/ic_call"
+                                app:iconGravity="textStart"
+                                app:iconSize="18dp"
+                                app:iconTint="@color/charcoal"
+                                app:strokeColor="@color/charcoal"
+                                app:strokeWidth="1dp" />
+
+                            <!-- WhatsApp Button (Filled, olive bg, ivory text) -->
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnWhatsappOwner"
+                                style="@style/Widget.Material3.Button"
+                                android:layout_width="0dp"
+                                android:layout_height="48dp"
+                                android:layout_marginStart="6dp"
+                                android:layout_weight="1"
+                                android:backgroundTint="@color/olive"
+                                android:text="@string/btn_whatsapp"
+                                android:textColor="@color/ivory"
+                                android:textSize="13sp"
+                                app:cornerRadius="8dp"
+                                app:icon="@drawable/ic_whatsapp"
+                                app:iconGravity="textStart"
+                                app:iconSize="18dp"
+                                app:iconTint="@color/ivory" />
+
+                        </LinearLayout>
+
+                        <!-- Fallback "Contact via Form" button when ownerPhone is null -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnContactForm"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="48dp"
+                            android:text="@string/btn_contact_form"
+                            android:textColor="@color/charcoal"
+                            android:textSize="13sp"
+                            android:visibility="gone"
+                            app:cornerRadius="8dp"
+                            app:strokeColor="@color/charcoal"
+                            app:strokeWidth="1dp"
+                            tools:visibility="gone" />
+
+                    </LinearLayout>
+
+                    <!-- ============================================== -->
+                    <!-- SCHEDULE VISIT BUTTON                           -->
+                    <!-- ============================================== -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnScheduleVisit"
+                        style="@style/EstateIQ.Button"
+                        android:layout_width="match_parent"
+                        android:layout_height="54dp"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/schedule_visit"
+                        android:textSize="14sp" />
+
+                    <!-- ============================================== -->
+                    <!-- ADMIN DELETE PROPERTY BUTTON                   -->
+                    <!-- ============================================== -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnAdminDeleteProperty"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="10dp"
+                        android:text="Delete Listing (Admin)"
+                        android:textColor="@color/error"
+                        app:strokeColor="@color/error"
+                        app:strokeWidth="1dp"
+                        android:visibility="gone"
+                        tools:visibility="visible" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </ScrollView>
+
+        <!-- Loading State -->
+        <ProgressBar
+            android:id="@+id/progressBarDetail"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center"
+            android:indeterminateTint="@color/olive"
+            android:visibility="gone"
+            tools:visibility="gone" />
+
+        <!-- Error State Layout -->
+        <LinearLayout
+            android:id="@+id/layoutDetailError"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_margin="24dp"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone"
+            tools:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvDetailErrorMessage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/error_loading_properties"
+                android:textColor="@color/stone"
+                android:textSize="15sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDetailRetry"
+                style="@style/EstateIQ.Button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/retry" />
+        </LinearLayout>
+
+    </FrameLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

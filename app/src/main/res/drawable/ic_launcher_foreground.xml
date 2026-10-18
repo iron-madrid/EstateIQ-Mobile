@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer Hexagon Outline (centered at 54, 54 with ivory stroke) -->
+    <path
+        android:pathData="M54,24 L80,39 L80,69 L54,84 L28,69 L28,39 Z"
+        android:strokeColor="#F8F5F0"
+        android:strokeWidth="3.5"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <!-- Centered Geometric Serif 'E' Mark in Ivory -->
+    <path
+        android:fillColor="#F8F5F0"
+        android:pathData="M44,41 L63,41 L63,46 L49,46 L49,51.5 L60,51.5 L60,56.5 L49,56.5 L49,62 L63,62 L63,67 L44,67 Z" />
+</vector>

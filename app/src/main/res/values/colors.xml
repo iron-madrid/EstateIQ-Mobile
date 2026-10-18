@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand Palette -->
+    <color name="ivory">#F8F5F0</color>
+    <color name="ivory80">#CCF8F5F0</color>
+    <color name="charcoal">#1A1A1A</color>
+    <color name="olive">#6B7C5C</color>
+    <color name="cream">#EDE8E0</color>
+    <color name="stone">#8A8580</color>
+
+    <!-- Additional Palette Variations -->
+    <color name="olive_dark">#4F5D44</color>
+    <color name="olive_light">#8A9E78</color>
+    <color name="stone_dark">#5C5854</color>
+    <color name="error">#B91C1C</color>
+    <color name="charcoal_light">#2E2E2E</color>
+    <color name="stone_light">#B8B4AE</color>
+    <color name="cream_card">#F4F0EA</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+    <color name="verified_green">#2E7D32</color>
+    <color name="verified_badge_bg">#E8F5E9</color>
+    <color name="error_red">#D32F2F</color>
+    <color name="divider_subtle">#0F1A1A1A</color>
+    <color name="transparent">#00000000</color>
+
+    <!-- Alpha / Tint Helpers -->
+    <color name="olive_8">#146B7C5C</color>
+    <color name="olive_20">#336B7C5C</color>
+    <color name="stone_8">#148A8580</color>
+    <color name="stone_15">#268A8580</color>
+    <color name="stone_20">#338A8580</color>
+    <color name="amber">#B45309</color>
+    <color name="amber_10">#1AB45309</color>
+
+    <!-- Ripple Colors -->
+    <color name="ripple_olive">#4DFFFFFF</color>
+    <color name="ripple_ivory">#3D1A1A1A</color>
+</resources>

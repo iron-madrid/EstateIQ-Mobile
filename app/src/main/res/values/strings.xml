@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EstateIQ</string>
+    <string name="brand_tagline">CURATED MODERN LIVING</string>
+    <string name="google_maps_api_key">YOUR_MAPS_API_KEY_HERE</string>
+
+    <!-- General Navigation Labels -->
+    <string name="home">Home</string>
+    <string name="search">Search</string>
+    <string name="favorites">Favorites</string>
+    <string name="profile">Profile</string>
+
+    <!-- Bottom Navigation Bar Labels -->
+    <string name="tab_home">Home</string>
+    <string name="tab_search">Search</string>
+    <string name="tab_favorites">Saved</string>
+    <string name="tab_profile">Profile</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_favorites">Saved</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Screen Headers -->
+    <string name="home_title">Discover Properties</string>
+    <string name="home_subtitle">Curated modern homes and prime estates</string>
+    <string name="greeting_user_format">Hi, %1$s</string>
+    <string name="search_title">Search Properties</string>
+    <string name="favorites_title">Saved Properties</string>
+    <string name="profile_title">User Profile</string>
+    <string name="stub_feature_coming_soon">This feature is coming soon in the next release.</string>
+
+    <!-- Detail Screen -->
+    <string name="property_detail_title">Property Details</string>
+    <string name="about_property">About Property</string>
+    <string name="key_specifications">Key Specifications</string>
+    <string name="schedule_visit">Schedule Visit</string>
+    <string name="visit_scheduled_toast">Visit scheduling will be available in the next release</string>
+    <string name="verified_listing">Verified</string>
+
+    <!-- Specs Formats and Labels -->
+    <string name="spec_bhk_format">%1$d BHK</string>
+    <string name="spec_baths_format">%1$d Baths</string>
+    <string name="spec_sqft_format">%1$d sqft</string>
+    <string name="spec_parking_format">%1$d Parking</string>
+    <string name="specs_summary_format">%1$d BHK  •  %2$d sqft</string>
+    <string name="bhk_label">Bedrooms</string>
+    <string name="baths_label">Bathrooms</string>
+    <string name="sqft_label">Super Area</string>
+    <string name="parking_label">Parking</string>
+    <string name="coordinates_format">Lat: %1$.4f, Lng: %2$.4f</string>
+    <string name="coordinates_unavailable">Location coordinates unavailable</string>
+
+    <!-- Status & Error Messages -->
+    <string name="no_properties_found">No properties yet</string>
+    <string name="error_loading_properties">Unable to load properties. Check network connection.</string>
+    <string name="retry">Retry</string>
+    <string name="loading">Loading…</string>
+
+    <!-- Premium UI / Feature 1 & 2 Strings -->
+    <string name="property_image">Property image</string>
+    <string name="favorite">Favorite</string>
+    <string name="verified">Verified</string>
+    <string name="schedule_visit_title">Schedule a Visit</string>
+    <string name="select_date">Pick Date</string>
+    <string name="select_time">Pick Time</string>
+    <string name="confirm_booking">Confirm Booking</string>
+    <string name="visit_booked">Visit booked successfully!</string>
+    <string name="invalid_phone">Please enter a valid Indian mobile number</string>
+    <string name="invalid_email">Please enter a valid email address</string>
+    <string name="favorites_empty_title">No saved properties yet</string>
+    <string name="favorites_empty_subtitle">Tap the heart on any property to save it here.</string>
+    <string name="saved_to_favorites">Saved to favorites</string>
+    <string name="removed_from_favorites">Removed from favorites</string>
+    <string name="sign_in_to_save">Sign in to save favorites</string>
+
+    <!-- Authentication Strings -->
+    <string name="sign_in">Sign In</string>
+    <string name="sign_up">Create Account</string>
+    <string name="welcome_back_title">Welcome back</string>
+    <string name="login_subtitle">Sign in to access your curated real estate collection</string>
+    <string name="email">Email Address</string>
+    <string name="password">Password</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="full_name">Full Name</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="forgot_password_message">Password reset instructions will be sent to your email.</string>
+    <string name="continue_as_guest">Continue as Guest</string>
+    <string name="dont_have_account">Don\'t have an account? Sign Up</string>
+    <string name="already_have_account">Already have an account? Sign In</string>
+    <string name="create_account_title">Create Account</string>
+    <string name="register_subtitle">Join EstateIQ for curated luxury living</string>
+    <string name="email_required">Email is required</string>
+    <string name="password_required">Password is required</string>
+    <string name="name_required">Full name is required</string>
+    <string name="password_too_short">Password must be at least 6 characters</string>
+    <string name="passwords_dont_match">Passwords do not match</string>
+    <string name="invalid_credentials">Invalid email or password. Please try again.</string>
+    <string name="network_error_retry">Network error. Please check your connection and retry.</string>
+    <string name="registration_failed">Registration failed. Please try again.</string>
+    <string name="welcome_back_format">Welcome back, %1$s!</string>
+    <string name="welcome_new_user_format">Welcome to EstateIQ, %1$s!</string>
+    <string name="session_expired">Session expired. Please sign in again.</string>
+    <string name="sign_in_prompt_favorites">Sign in to save favorites</string>
+    <string name="sign_in_to_schedule_visit">Please sign in to schedule a visit</string>
+    <string name="estateiq_member">EstateIQ Member</string>
+    <string name="scheduled_visits_title">Scheduled Visits</string>
+    <string name="settings_title">Settings</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="signed_out_successfully">Signed out successfully</string>
+    <string name="guest_profile_title">Welcome to EstateIQ</string>
+    <string name="guest_profile_subtitle">Sign in to save favorites, schedule private visits, and sync across your devices.</string>
+
+    <!-- AI Insights & Property Detail Additions -->
+    <string name="ai_insights_label">AI Insights</string>
+    <string name="lifestyle_match">Lifestyle Match</string>
+    <string name="fair_price_label">Fair Price</string>
+    <string name="livability_label">Livability</string>
+    <string name="rera_label">RERA Verification</string>
+    <string name="rera_verified_title">RERA Verified</string>
+    <string name="rera_pending_title">RERA ID Submitted</string>
+    <string name="rera_pending_sub">Pending verification</string>
+    <string name="rera_open_portal">Open in RERA Portal</string>
+    <string name="btn_call">Call</string>
+    <string name="btn_whatsapp">WhatsApp</string>
+    <string name="btn_contact_form">Contact via Form</string>
+    <string name="tour_type_in_person">In-Person Visit</string>
+    <string name="tour_type_video">Video Tour</string>
+    <string name="pick_date">Pick Date</string>
+    <string name="pick_time">Pick Time</string>
+    <string name="confirm_visit">Confirm Visit</string>
+    <string name="visitor_name_hint">Your Name</string>
+    <string name="visitor_phone_hint">Phone Number</string>
+    <string name="visitor_email_hint">Email</string>
+    <string name="visit_booked_success">Visit booked successfully!</string>
+    <string name="invalid_phone_format">Please enter a valid Indian mobile number</string>
+    <string name="network_error">Check your connection and try again</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="contact_form_coming_soon">Contact form coming soon</string>
+    <string name="market_low">Market Low</string>
+    <string name="market_high">Market High</string>
+    <string name="schools">Schools</string>
+    <string name="healthcare">Healthcare</string>
+    <string name="connectivity">Connectivity</string>
+    <string name="shopping">Shopping</string>
+    <string name="safety">Safety</string>
+
+    <!-- Email Verification Strings -->
+    <string name="verify_banner_text">Verify your email to unlock all features</string>
+    <string name="verify_banner_resend">Resend</string>
+    <string name="verify_status_verified">✓ Verified</string>
+    <string name="verify_status_unverified">⚠ Not verified — Tap to resend</string>
+    <string name="verify_dialog_title">Verify your email</string>
+    <string name="verify_dialog_message">We sent a link to your email. Please verify before continuing.</string>
+    <string name="verify_dialog_resend">Resend Email</string>
+    <string name="verify_dialog_cancel">Cancel</string>
+    <string name="verify_email_sent">Verification email sent. Check your inbox.</string>
+    <string name="verify_email_error">Could not send. Try again.</string>
+    <string name="register_success_unverified">Account created. Verify your email to unlock all features.</string>
+
+    <!-- Search Screen Strings -->
+    <string name="search_hint">Search by city, locality, or project name...</string>
+    <string name="filter_city">City: All</string>
+    <string name="filter_type">Any Type</string>
+    <string name="filter_bhk">Any BHK</string>
+    <string name="filter_budget">Any Budget</string>
+    <string name="search_empty_title">No properties match</string>
+    <string name="search_empty_subtitle">Try adjusting your filters</string>
+
+    <!-- Dashboard Tabs & Sections -->
+    <string name="tab_activity">Activity</string>
+    <string name="tab_preferences">Preferences</string>
+    <string name="section_saved">Saved Properties</string>
+    <string name="section_visits">My Visits</string>
+    <string name="section_listings">My Listings</string>
+    <string name="add_listing_button">Add New Listing</string>
+    <string name="no_saved_yet">No saved properties yet</string>
+    <string name="no_visits_yet">No visits booked yet</string>
+    <string name="no_listings_yet">No listings yet</string>
+    <string name="browse_mode_title">Browse Mode</string>
+    <string name="browse_mode_desc">When ON, agents won\'t be notified of your activity</string>
+    <string name="notification_settings">Notifications</string>
+    <string name="notif_price_drop">Price drop alerts</string>
+    <string name="notif_new_listing">New listing alerts</string>
+    <string name="notif_visit_reminder">Visit reminders</string>
+    <string name="about_section">About</string>
+    <string name="app_version">App version 1.0.0</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="terms_of_service">Terms of Service</string>
+    <string name="contact_support">Contact Support</string>
+    <string name="coming_soon">Coming soon</string>
+
+    <!-- Location & WebView Strings -->
+    <string name="location_label">LOCATION</string>
+    <string name="open_in_google_maps">Open in Google Maps</string>
+    <string name="rera_portal_title">RERA Portal</string>
+
+    <!-- AI Chatbot Strings -->
+    <string name="chat_title">Sarthi</string>
+    <string name="chat_input_hint">Ask anything...</string>
+    <string name="chat_initial_message">Hi, I\'m Sarthi — your property guide. Tell me what you\'re looking for, or ask about any property.</string>
+    <string name="chat_suggestion_1">3BHK in Chandigarh under 80L</string>
+    <string name="chat_suggestion_2">Best area for families in Mohali</string>
+    <string name="chat_suggestion_3">Is 82L fair for 3BHK Sector 70?</string>
+    <string name="chat_suggestion_4">Explain my top match</string>
+    <string name="chat_network_error">Network error. Check your connection.</string>
+    <string name="chat_generic_error">Sorry, something went wrong.</string>
+    <string name="ask_ai_about_property">Ask Sarthi about this property →</string>
+    <string name="fab_ask_ai">Ask Sarthi</string>
+    <string name="menu_clear_chat">Clear chat</string>
+    <string name="clear_chat_title">Clear conversation?</string>
+    <string name="clear_chat_message">This will remove all messages from this session.</string>
+    <string name="clear_chat_confirm">Clear</string>
+    <string name="clear_chat_cancel">Cancel</string>
+    <string name="context_chip_format">Discussing: %s</string>
+
+    <!-- Compare Screen Strings -->
+    <string name="compare_title">Compare</string>
+    <string name="compare_subtitle">Side by side</string>
+    <string name="compare_empty_title">Add 2 or more favorites to compare</string>
+    <string name="compare_empty_subtitle">Save properties you like, then compare them here.</string>
+    <string name="compare_browse">Browse Properties</string>
+    <string name="compare_add_more">Add more properties</string>
+    <string name="compare_best">BEST</string>
+    <string name="compare_recommends">ESTATEIQ RECOMMENDS</string>
+    <string name="saved_properties_count">Saved Properties (%1$d)</string>
+    <string name="compare_button">Compare</string>
+    <string name="close">Close</string>
+    <string name="view_details">View Details</string>
+
+    <!-- Role Selection & Seller Flow Strings -->
+    <string name="register_role_prompt">I want to</string>
+    <string name="role_buyer">Buy / Rent</string>
+    <string name="role_seller">List / Sell</string>
+    <string name="become_seller">Apply for Seller License</string>
+    <string name="become_seller_desc">Apply with your mobile number and identity verification to list full residential properties (Villas, Apartments, Houses). Standard users can list PG / Co-Living spaces directly.</string>
+    <string name="seller_account">✓ Authorized Seller / Agent</string>
+    <string name="become_seller_success">Seller application submitted for Admin approval!</string>
+    <string name="verify_first">Verify your email to continue.</string>
+    <string name="verify_first_title">Verify your email first</string>
+    <string name="list_pg_title">List a PG / Co-Living Space</string>
+    <string name="list_pg_subtitle">Host students &amp; professionals directly with zero brokerage</string>
+
+    <!-- List Property Strings -->
+    <string name="list_property_title">List Property</string>
+    <string name="list_step_format">Step %1$d of %2$d</string>
+    <string name="list_step_basics">Basic Information</string>
+    <string name="list_step_details">Property Details</string>
+    <string name="list_step_images">Photos</string>
+    <string name="list_step_review">Review &amp; Publish</string>
+
+    <string name="field_name">Property Name</string>
+    <string name="field_type">Property Type</string>
+    <string name="field_listing_type">Listing Type</string>
+    <string name="field_price">Price (₹)</string>
+    <string name="field_location">Address / Locality</string>
+    <string name="field_city">City</string>
+    <string name="field_state">State</string>
+    <string name="field_bhk">BHK</string>
+    <string name="field_baths">Bathrooms</string>
+    <string name="field_sqft">Area (sq.ft)</string>
+    <string name="field_parking">Parking</string>
+    <string name="field_description">Description</string>
+    <string name="field_image_url">Image URL</string>
+
+    <string name="btn_next">Next</string>
+    <string name="btn_back">Back</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_capture_photo">Capture Photo</string>
+    <string name="btn_add_url">Add URL</string>
+    <string name="btn_publish">Publish Listing</string>
+    <string name="btn_edit">Edit</string>
+
+    <string name="review_note">Your listing will be reviewed by our team before going live.</string>
+    <string name="publish_success_title">Listing submitted!</string>
+    <string name="publish_success_message">Your property is now pending review. It will appear in search results once verified by our team.</string>
+    <string name="publish_failed">Publish failed. Please try again.</string>
+    <string name="discard_changes">Discard changes?</string>
+    <string name="discard_message">All your inputs will be lost.</string>
+    <string name="discard_confirm">Discard</string>
+    <string name="discard_cancel">Keep editing</string>
+
+    <string name="list_property_entry_title">List a Property</string>
+    <string name="list_property_entry_subtitle">Reach verified buyers directly</string>
+    <string name="verify_email_to_list_title">Verify your email</string>
+    <string name="verify_email_to_list_message">Verify your email before listing a property.</string>
+
+    <string name="image_too_small">Image must be at least 800×600 pixels</string>
+    <string name="image_wrong_format">Only JPG, PNG, or WebP images allowed</string>
+    <string name="image_already_added">This image is already added</string>
+    <string name="need_three_images">Please add at least 3 photos</string>
+    <string name="image_duplicate_title">Duplicate image detected</string>
+    <string name="image_duplicate_message">One or more images already exist on another listing.</string>
+
+    <!-- Release & Polish Additions -->
+    <string name="splash_tagline">AI-POWERED REAL ESTATE</string>
+    <string name="no_internet_connection">No internet connection</string>
+    <string name="app_version_display">EstateIQ v%1$s · Made with care</string>
+    <string name="debug_diagnostics_title">Build &amp; Diagnostics Checklist</string>
+    <string name="debug_diagnostics_desc">Tap to review environment, user, and API status</string>
+    <string name="calc_from_lifestyle">Calculated from your lifestyle profile</string>
+    <string name="attribute_breakdown">ATTRIBUTE BREAKDOWN</string>
+    <string name="score_out_of_10">/10</string>
+    <string name="schedule_tour_for">SCHEDULE TOUR FOR</string>
+    <string name="tour_preference">TOUR PREFERENCE</string>
+    <string name="date_and_time">DATE &amp; TIME</string>
+    <string name="pick_date_time_prompt">Please pick a date and time</string>
+    <string name="visitor_information">VISITOR INFORMATION</string>
+    <string name="list_basics_subtitle">Start with the core identity of the residence.</string>
+    <string name="type_apartment">Apartment</string>
+    <string name="type_villa">Villa</string>
+    <string name="type_house">Independent House</string>
+    <string name="type_penthouse">Penthouse</string>
+    <string name="type_pg">PG / Co-Living Space</string>
+    <string name="listing_for_sale">For Sale</string>
+    <string name="listing_for_rent">For Rent</string>
+    <string name="listing_for_pg">Monthly Bed / Room</string>
+    <string name="pg_inclusions_title">PG &amp; CO-LIVING INCLUSIONS</string>
+    <string name="pg_meals_included">Meals &amp; Food Included</string>
+    <string name="pg_wifi_speed">High-Speed WiFi &amp; Backup</string>
+    <string name="pg_housekeeping">Daily Housekeeping</string>
+    <string name="pg_zero_brokerage">Zero Brokerage Direct Host</string>
+    <string name="list_details_subtitle">Location specifications and structural layout.</string>
+    <string name="list_images_subtitle">Upload at least three original photos of your property.</string>
+    <string name="or_divider">OR</string>
+    <string name="btn_choose_gallery">Choose from Gallery</string>
+    <string name="photos_policy_hint">Original Photos Only: EstateIQ requires authentic photos of the property. Stock images or third-party renders violate listing guidelines.</string>
+    <string name="added_photos_title">Added Photos</string>
+    <string name="no_photos_yet_msg">No photos added yet. Take photos with your camera or select from your gallery.</string>
+    <string name="list_review_subtitle">Verify all listing details before submitting to EstateIQ.</string>
+    <string name="review_section_basics">Basics</string>
+    <string name="review_section_details">Details &amp; Specifications</string>
+    <string name="review_section_photos_default">Photos (0)</string>
+    <string name="review_published_notice">Once published, this property will be visible in the feed and search results.</string>
+    <string name="server_endpoint_title">Server IP / Endpoint</string>
+
+    <!-- Admin Control Strings -->
+    <string name="admin_badge">⚙ System Administrator</string>
+    <string name="admin_portal_title">Admin Control Center</string>
+    <string name="admin_portal_subtitle">Manage system users, listings &amp; verifications</string>
+    <string name="admin_manage_users">Manage User Accounts</string>
+    <string name="admin_manage_properties">Platform Listings &amp; Verifications</string>
+    <string name="admin_stats_overview">Platform Telemetry</string>
+</resources>

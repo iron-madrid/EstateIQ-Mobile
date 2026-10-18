@@ -1,0 +1,49 @@
+<resources>
+    <!-- Base Application Theme using Material 3 -->
+    <style name="Theme.EstateIQ" parent="Theme.Material3.Light.NoActionBar">
+        <!-- Brand Colors -->
+        <item name="colorPrimary">@color/charcoal</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/cream</item>
+        <item name="colorOnPrimaryContainer">@color/charcoal</item>
+
+        <item name="colorSecondary">@color/olive</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/cream_card</item>
+        <item name="colorOnSecondaryContainer">@color/olive_dark</item>
+
+        <item name="colorSurface">@color/ivory</item>
+        <item name="colorOnSurface">@color/charcoal</item>
+        <item name="colorSurfaceVariant">@color/cream</item>
+        <item name="colorOnSurfaceVariant">@color/stone</item>
+
+        <!-- Status & Navigation Bars -->
+        <item name="android:windowBackground">@color/ivory</item>
+        <item name="android:statusBarColor">@color/ivory</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/ivory</item>
+        <item name="android:windowLightNavigationBar">true</item>
+
+        <!-- Bottom Navigation Styling -->
+        <item name="bottomNavigationStyle">@style/Widget.EstateIQ.BottomNavigationView</item>
+    </style>
+
+    <!-- Theme.EstateIQMobile alias / alternate theme -->
+    <style name="Theme.EstateIQMobile" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/charcoal</item>
+        <item name="colorSecondary">@color/olive</item>
+        <item name="colorSurface">@color/ivory</item>
+        <item name="android:statusBarColor">@color/charcoal</item>
+    </style>
+
+    <style name="Widget.EstateIQ.BottomNavigationView" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">@color/ivory</item>
+        <item name="itemIconTint">@color/charcoal</item>
+        <item name="itemTextColor">@color/charcoal</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.EstateIQ.BottomNavIndicator</item>
+    </style>
+
+    <style name="Widget.EstateIQ.BottomNavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/cream</item>
+    </style>
+</resources>
