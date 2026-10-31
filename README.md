@@ -143,6 +143,6 @@ adb install -r app/release/app-release.apk
 ## Demo Credentials
 
 When connected to the local backend server (`http://10.0.2.2:5000`):
-- **Email:** `pulkit@estateiq.in`
-- **Password:** `Password123`
+- **Email:** `demo@estateiq.in`
+- **Password:** `Demo@1234`
 - **Guest Mode:** Tap **"Continue as Guest"** on the login screen to browse properties, test the EMI calculator, save favorites to SQLite, and compare listings without signing in.

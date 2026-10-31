@@ -68,7 +68,7 @@
                         android:textColor="@color/charcoal"
                         android:textSize="22sp"
                         android:textStyle="bold"
-                        tools:text="Pulkit Sharma" />
+                        tools:text="Demo User" />
 
                     <TextView
                         android:id="@+id/tvProfileEmail"
@@ -78,7 +78,7 @@
                         android:fontFamily="sans-serif"
                         android:textColor="@color/stone"
                         android:textSize="13sp"
-                        tools:text="pulkit@estateiq.com" />
+                        tools:text="demo@estateiq.com" />
 
                     <TextView
                         android:id="@+id/verificationStatus"

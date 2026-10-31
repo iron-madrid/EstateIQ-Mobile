@@ -45,7 +45,7 @@
                     android:textColor="@color/charcoal"
                     android:textSize="30sp"
                     android:textStyle="bold"
-                    tools:text="Hi, Pulkit" />
+                    tools:text="Hi, User" />
 
                 <TextView
                     android:id="@+id/tvHomeSubtitle"
